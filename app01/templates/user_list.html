@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <div class="container">
+        <div style="margin-bottom: 10px;" class="clearfix">
+
+            <div style="float:right">
+                <form method="get">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="关键字" value="{{search_data}}">
+                    <span class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="submit">
+                            <i class="ri-search-line"></i>
+                        </button>
+                    </span>
+                    </div>
+                </form>
+            </div>
+
+            <a class="btn btn-success" href="/user/model/form/add/">
+                <i class="ri-add-line"></i>
+                新建用户
+            </a>
+        </div>
+
+        <div class="card">
+            <!-- Card header -->
+            <div class="card-header">
+                <i class="ri-list-check"></i>
+                用户列表
+            </div>
+            <!-- Card body -->
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>姓名</th>
+                        <th>密码</th>
+                        <th>年龄</th>
+                        <th>余额</th>
+                        <th>入职时间</th>
+                        <th>性别</th>
+                        <th>所属部门</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for obj in queryset %}
+                    <tr>
+                        <th>{{ obj.id }}</th>
+                        <td>{{ obj.name }}</td>
+                        <td>{{ obj.password }}</td>
+                        <td>{{ obj.age }}</td>
+                        <td>{{ obj.account }}</td>
+                        <td>{{ obj.create_time|date:"Y-m-d" }}</td> <!--  |data:"Y-m-d"时间调整 -->
+                        <td>{{ obj.get_gender_display }}</td>  <!--  模板语法不加括号  使用model中gender_choice,get_参数名_display-->
+                        <td>{{ obj.depart.title }}</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" style="color: white;"
+                               href="/user/{{obj.id}}/edit/">编辑</a>
+                            <a class="btn btn-danger btn-sm" style="color: white;"
+                               href="/user/{{obj.id}}/delete/">删除</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="clearfix">
+            <ul class="pagination">
+                {{page_string}}
+            </ul>
+        </div>
+    </div>
+
+{% endblock %}

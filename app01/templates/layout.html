@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'plugins/bootstrap-4.4.1-dist/css/bootstrap.min.css' %}">
+    <!-- 替换成这个 CDN 试试 -->
+    <link href="https://unpkg.com/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    {% block css %}{% endblock %}
+    <style>
+    /* 1. 全局样式统一 */
+    :root {
+        /* 配色方案（可按需修改） */
+        --primary-color: #0d6efd; /* Bootstrap 主色，可替换为品牌色 */
+        --secondary-color: #6c757d; /* 辅助色 */
+        --light-color: #f8f9fa; /* 浅色背景 */
+        --dark-color: #212529; /* 深色文字 */
+        --accent-color: #198754; /* 强调色（如成功、按钮高亮） */
+        /* 视觉参数 */
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* 卡片阴影 */
+        --hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /*  hover 增强阴影 */
+        --border-radius: 8px; /* 统一圆角（默认4px，放大更现代） */
+        --transition-speed: 0.3s; /* 统一过渡速度 */
+    }
+
+    body {
+        font-family: "Microsoft YaHei", "Inter", sans-serif; /* 适配中文的字体栈 */
+        color: var(--dark-color);
+        background-color: #f9fafb; /* 轻微灰底，避免纯白刺眼 */
+        line-height: 1.6;
+    }
+
+    /* 2. 导航栏美化（补充覆盖layout中的导航样式） */
+    .navbar {
+        background-color: #fff !important; /* 白色导航栏 */
+        padding: 0.8rem 1rem; /* 上下padding放大，更易点击 */
+        border-radius: 0; /* 保持layout中的圆角设置 */
+    }
+
+    .navbar-brand {
+        color: var(--primary-color) !important;
+        font-size: 1.4rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px; /* 图标与文字间距 */
+    }
+
+    .navbar-brand i {
+        font-size: 1.6rem; /* 品牌图标放大 */
+    }
+
+    .nav-link {
+        color: var(--dark-color) !important;
+        font-size: 1rem;
+        margin: 0 0.5rem; /* 导航项间距 */
+        transition: color var(--transition-speed);
+    }
+
+    .nav-link:hover, .nav-link.active {
+        color: var(--primary-color) !important;
+        font-weight: 500;
+    }
+
+    .dropdown-menu {
+        border: none; /* 去掉默认边框 */
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        margin-top: 0.5rem !important; /* 下拉菜单与导航项间距 */
+        /* 新增：让下拉菜单朝左显示 */
+        right: 0;
+        left: auto; /* 覆盖默认的left:0 */
+    }
+
+    .dropdown-item {
+        padding: 0.6rem 1.2rem; /* 下拉项内边距放大 */
+        transition: background-color var(--transition-speed);
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--light-color);
+        color: var(--primary-color) !important;
+    }
+
+    /* 7. 页脚美化 */
+    .footer {
+        background-color: var(--dark-color);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 3rem 0 1.5rem;
+        margin-top: 4rem;
+    }
+
+    .footer-title {
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color var(--transition-speed);
+    }
+
+    .footer-links a:hover {
+        color: #fff;
+        padding-left: 5px; /* 左移效果，增强交互 */
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* 分割线 */
+        font-size: 0.9rem;
+    }
+
+    /* 8. 响应式适配（针对移动端优化） */
+    @media (max-width: 768px) {
+        .navbar {
+            padding: 0.6rem 1rem;
+        }
+
+        .banner {
+            padding: 2.5rem 0;
+        }
+
+        .banner h1 {
+            font-size: 1.8rem;
+        }
+
+        .banner p {
+            font-size: 1rem;
+        }
+
+        .card-img-top {
+            height: 150px; /* 移动端卡片图片高度减小 */
+        }
+
+        .footer {
+            text-align: center; /* 移动端页脚文字居中 */
+        }
+
+        .footer-title {
+            justify-content: center; /* 移动端页脚标题居中 */
+        }
+    }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="/open/">联通用户管理系统</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="/admin/list/">管理员账户</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/user/list/">用户管理</a>
+            </li>
+        </ul>
+        <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+                   aria-haspopup="true" aria-expanded="false">
+                    {{request.session.info.name}}
+                </a>
+                <div class="dropdown-menu dropdown-menu-left" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="#">个人资料</a>
+                    <a class="dropdown-item" href="#">我的信息</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="/logout/">注销</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>
+<div>
+    <div>
+      {% block content %}{% endblock %}
+    </div>
+</div>
+
+<script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
+<script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.js"></script>
+<script src="{% static 'plugins/bootstrap-4.4.1-dist/js/bootstrap.min.js' %}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

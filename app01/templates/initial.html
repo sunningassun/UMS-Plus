@@ -1,0 +1,197 @@
+{% extends 'layout.html' %}
+
+{% block css %}
+<style>
+    :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #6c757d;
+        --light-color: #f8f9fa;
+        --dark-color: #212525;
+        --accent-color: #198754;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 8px;
+        --transition-speed: 0.3s;
+    }
+
+    body {
+        font-family: "Microsoft YaHei", sans-serif;
+        color: var(--dark-color);
+        background-color: #f9fafb;
+        line-height: 1.6;
+    }
+
+    .navbar {
+        background-color: #fff !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        padding: 0.8rem 1rem;
+    }
+
+    .navbar-brand {
+        color: var(--primary-color) !important;
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    .nav-link {
+        color: var(--dark-color) !important;
+        font-size: 1rem;
+        margin: 0 0.5rem;
+        transition: color var(--transition-speed);
+    }
+
+    .nav-link:hover, .nav-link.active {
+        color: var(--primary-color) !important;
+        font-weight: 500;
+    }
+
+    .btn {
+        border-radius: var(--border-radius);
+        padding: 0.55rem 1.2rem;
+        font-weight: 500;
+        transition: all var(--transition-speed);
+        border: none;
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .card {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        transition: all var(--transition-speed);
+        overflow: hidden;
+    }
+
+    .card:hover {
+        box-shadow: var(--hover-shadow);
+        transform: translateY(-3px);
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+    }
+
+    .card-text {
+        color: var(--secondary-color);
+        font-size: 0.95rem;
+    }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: rgba(13, 110, 253, 0.1);
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+        font-size: 1.8rem;
+        transition: all var(--transition-speed);
+    }
+
+    .card:hover .icon-box {
+        background-color: var(--primary-color);
+        color: #fff;
+        transform: scale(1.08);
+    }
+
+    .welcome-box {
+        background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+        color: #fff;
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .footer {
+        background-color: #212525;
+        color: rgba(255,255,255,0.7);
+        padding: 2rem 0;
+        margin-top: 3rem;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- 欢迎面板 -->
+    <div class="welcome-box">
+        <h2>欢迎回来，{{ request.session.username }} 👋</h2>
+        <p class="mb-0">这里是用户管理系统控制台，您可以管理账户信息、修改密码、查看个人数据。</p>
+    </div>
+
+    <!-- 功能入口卡片 -->
+    <div class="row">
+        <!-- 用户信息管理 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="icon-box mx-auto">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <h5 class="card-title">用户信息管理</h5>
+                    <p class="card-text">查看、编辑个人资料，管理账户基本信息。</p>
+                    <a href="/user/list/" class="btn btn-primary mt-2">进入管理</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 修改密码 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="icon-box mx-auto">
+                        <i class="ri-lock-password-line"></i>
+                    </div>
+                    <h5 class="card-title">密码修改</h5>
+                    <p class="card-text">安全修改登录密码，保护账户安全。</p>
+                    <a href="/user/{{ request.session.info.id }}/edit/" class="btn btn-primary mt-2">修改密码</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 管理员专用 -->
+        {% if request.session.type == "admin" %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <div class="icon-box mx-auto">
+                        <i class="ri-admin-line"></i>
+                    </div>
+                    <h5 class="card-title">管理员后台</h5>
+                    <p class="card-text">管理员专属：管理全部用户、分配权限、删除账户。</p>
+                    <a href="/admin/list/" class="btn btn-danger mt-2">管理员中心</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+    <div class="container">
+        &copy; 2026 用户管理系统 | 管理员与用户权限后台
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

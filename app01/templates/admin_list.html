@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <div class="container">
+        <div style="argin-bottom: 10px;" class="clearfix">
+            <a class="btn btn-success" href="/admin/add/">
+                <i class="ri-add-line"></i>
+                添加管理员
+            </a>
+
+            <div style="float:right">
+                <form method="get">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="关键字" value="{{search_data}}">
+                    <span class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="submit">
+                            <i class="ri-search-line"></i>
+                        </button>
+                    </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <!-- Card header -->
+            <div class="card-header">
+                <i class="ri-list-check"></i>
+                管理员列表
+            </div>
+            <!-- Card body -->
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>姓名</th>
+                        <th>密码</th>
+                        <th>重置密码</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for obj in queryset %}
+                    <tr>
+                        <th>{{ obj.id }}</th>
+                        <td>{{ obj.name }}</td>
+                        <td>********</td>
+                        <td>
+                            <a href="/admin/{{obj.id}}/reset/">重置密码</a>
+                        </td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" style="color: white;"
+                               href="/admin/{{obj.id}}/edit/">编辑</a>
+                            <a class="btn btn-danger btn-sm" style="color: white;"
+                               href="/admin/{{obj.id}}/delete/">删除</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="clearfix">
+            <ul class="pagination">
+                {{page_string}}
+            </ul>
+        </div>
+    </div>
+
+{% endblock %}

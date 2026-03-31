@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'plugins/bootstrap-4.4.1-dist/css/bootstrap.min.css' %}">
+    <style>
+        .account {
+            width:400px;
+            border:1px solid #dddddd;
+            border-radius:5px;
+            box-shadow:5px 5px 20px #aaa;
+
+            margin-left:auto;
+            margin-right:auto;
+            margin-top:100px;
+            padding:20px 40px;
+        }
+        .account h2 {
+            margin-top:10px;
+            text-align:center;
+        }
+        .row input{
+            width:175px;
+            margin-left:15px;
+            margin-right:15px;
+        }
+        .form-group span[id="code-error"] {
+            margin-left: 15px; /* 错误提示也向左偏移 20px */
+        }
+        .right-align {
+            text-align: right;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="account">
+    <h2>用户登录</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+            <label>用户名</label>
+            {{form.name}}
+            <span style="color:red;">{{form.name.errors.0}}</span>
+        </div>
+        <div class="form-group">
+            <label>密码</label>
+            {{form.password}}
+            <span style="color:red;">{{form.password.errors.0}}</span>
+        </div>
+
+        <div class="form-group">
+            <label for="id_code">图片验证码</label>
+            <div class="row">
+                <div class="col-xs-7">
+                    {{form.code}}
+                    <span id="code-error" style="color:red;">{{form.code.errors.0}}</span>
+                </div>
+                <div class="col-xs-5">
+                    <img id="image_code" src="/image/code/" style="width:125px;">
+                </div>
+            </div>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div style="color:red;">
+                {{ form.non_field_errors.0 }}
+            </div>
+        {% endif %}
+        <input type="submit" value="登 录" class="btn btn-primary">
+        <a href="/register/" class="register-a-link right-align">免费注册</a>
+    </form>
+</div>
+<script>
+        window.onload = function () {
+            // 获取输入框元素
+            const inputElement = document.getElementById('id_code');
+            // 获取图片元素
+            const imageElement = document.getElementById('image_code');
+
+            // 获取输入框的高度
+            const inputHeight = inputElement.offsetHeight;
+
+            // 设置图片的高度和输入框一致
+            imageElement.style.height = inputHeight + 'px';
+        };
+    </script>
+</body>
+</html>
